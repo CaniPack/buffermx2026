@@ -1,0 +1,26 @@
+import type { AppLoadContext, EntryContext } from "react-router";
+import {
+  handleRequest as vercelHandleRequest,
+  streamTimeout,
+} from "@vercel/react-router/entry.server";
+import { addDocumentResponseHeaders } from "./shopify.server";
+
+export { streamTimeout };
+
+export default async function handleRequest(
+  request: Request,
+  responseStatusCode: number,
+  responseHeaders: Headers,
+  routerContext: EntryContext,
+  loadContext?: AppLoadContext,
+) {
+  addDocumentResponseHeaders(request, responseHeaders);
+
+  return vercelHandleRequest(
+    request,
+    responseStatusCode,
+    responseHeaders,
+    routerContext,
+    loadContext,
+  );
+}
